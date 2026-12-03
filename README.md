@@ -1,6 +1,9 @@
 <p align="center">
-  <img src="media/banner.webp" alt="Angel: a DPS meter and overlay for AION 2" width="100%" />
+  <img src="media/angel-logo.png" alt="" width="96" height="96" />
 </p>
+
+<h1 align="center">Angel</h1>
+<p align="center">A DPS meter and overlay for AION 2</p>
 
 <p align="center">
   <a href="https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe"><img src="https://img.shields.io/github/v/release/nokttsu/angel-releases?label=Download&amp;style=for-the-badge&amp;color=8b5cf6&amp;logo=windows&amp;logoColor=white" alt="Download Angel" /></a>
