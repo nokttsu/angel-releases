@@ -10,70 +10,100 @@
 
 <p align="center"><b>English</b> · <a href="#русский">Русский</a></p>
 
-Angel shows your party's damage in AION 2 as you fight: in its own window, and in a small overlay over the game that never takes its focus. One file, no installer, Windows 10 and 11.
+Angel reads AION 2 network traffic to show combat information while you play: in its own window and in an overlay above the game. It also includes DPS tests, PvP history, character profiles, event timers, pet and cube tools, and Abyss tracking. One portable file, no Angel installer, for Windows 10 and 11.
 
-<p align="center"><img src="media/overlay.webp" alt="The overlay over the game: a boss fight, only your row, and a PvP opponent" width="100%" /></p>
+<p align="center"><img src="media/overlay.webp" alt="The overlay above the game: a boss fight, only your row, and a PvP opponent" width="100%" /></p>
 
 ## What it does
 
-- **Meter.** Every player's damage, DPS, healing and share, by the second and by skill. Boss fights are kept, with your best time per dungeon boss.
-- **Overlay.** Over the game and out of its way: your party's bars in a fight with your record marked under your own, your pet's souls while you farm, your opponent and your chance in PvP.
-- **DPS tests.** Hit a training dummy and the fight is kept as a test; give it a length (1–5 min) and it ends on the dot, against your record on that dummy, with your DPS at 30 s, 1, 2… 5 min under the bars.
-- **PvP.** Each encounter that ends in a death is kept: how it went, exchange by exchange, and the key moments.
-- **Events, pets and cubes.** Timers for the events you follow, your pet collection with where each soul drops, and a radar for hidden cubes.
-- **Profiles.** A player's gear, skills and combat power from the official site, a click away.
-- **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese and Chinese.
-- **Something wrong?** Save the last 2 minutes of the game's packets right after, or make a report (log, settings and those 2 minutes in one file) to send. If a game update stops Angel reading damage, it says so.
+- **Meter.** Damage, DPS, healing, HPS, critical hits and party share for players identified in the captured traffic, with second-by-second graphs and skill breakdowns. Ordinary fights and dungeon bosses can be saved. The **Only bosses** filter limits saved history to bosses and DPS tests.
+- **Dungeon records.** For dungeon bosses, Angel can show the run time and, when earlier data is available, a comparison with your best clear time.
+- **Overlay.** A transparent, always-on-top window that does not take window focus from the game, even when clicked. It can show the whole party or only your row, your PvP opponent, pet farming and notifications.
+- **DPS tests.** Training-dummy fights are kept as tests. Timed tests last **30, 60 or 120 seconds**. Results compare your DPS with your best DPS against the same enemy and show DPS marks at 30-second intervals.
+- **PvP.** Encounters that end in a death are saved with a kill, assist or death outcome, opponent history, both sides' damage by second and by skill, and key moments. The **gear-based chance** compares the combat power of two equipment profiles; it is not a calculated probability of winning.
+- **Profiles and rankings.** View public gear, skills, combat power and other profile data from the official AION 2 Global / PlayNC website. Rankings are loaded separately from the third-party **shugo.gg** service.
+- **Events and bosses.** Schedules for events and world bosses, field-boss respawn timers, and optional notifications for the events you select. Notifications appear in the overlay while it is open.
+- **Pets and cubes.** Your pet collection is read when you enter the world, with the monsters and maps where souls can be obtained and optional notifications. The hidden-cube radar shows distance, direction and height difference, and can open automatically.
+- **Abyss.** Current-session progress, history and targets for Abyss points, rank points and bound kina.
+- **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese, and Simplified and Traditional Chinese.
+- **Diagnostics.** Save the last two minutes of captured game packets when something goes wrong, or create a local ZIP report. The report can include the log, settings, saved fights and PvP encounters, other local data, packets, and build and window information. Angel opens it in Explorer but does not send it anywhere; you decide whether and where to share it.
 
-<p align="center"><img src="media/meter.webp" alt="The meter: a boss fight, every player's damage and DPS, the party's damage by the second" width="100%" /></p>
+<p align="center"><img src="media/meter.webp" alt="The meter: a boss fight, detected players' damage and DPS, and the party's damage by the second" width="100%" /></p>
 
 ## Install
 
 1. Download [**Angel.exe**](https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe) from the latest release.
-2. Run it. Windows asks for administrator rights: Angel reads the game's network traffic.
-3. If Npcap is not installed, Angel offers to install it (it is built in). Start Angel before you log in to the game.
+2. Run it. The release build asks Windows for administrator rights so that packet capture can also work through raw sockets when Npcap is unavailable.
+3. If Npcap is not installed, Angel offers its built-in Npcap installer. Npcap is recommended: raw sockets are only a fallback, require administrator rights, and cannot capture loopback or IPv6 traffic. Start Angel before logging in to the game.
 
-If Windows SmartScreen stops it, choose **More info → Run anyway**: the exe is not code-signed with a certificate.
+If Windows SmartScreen stops the file, choose **More info → Run anyway** if you trust this release. The exe does not have an Authenticode code-signing certificate; the separate update signature described below does not remove SmartScreen warnings.
 
 ## Updates
 
-Angel checks this page's latest release as it starts, every 5 minutes and when you switch to it, and installs a new version only when you say so (Settings → Updates). Every exe here is signed: before it replaces itself, Angel checks the download's SHA-256 and its Ed25519 signature against the key built into it, and refuses anything else. What changed is on the [releases page](https://github.com/nokttsu/angel-releases/releases) and in Angel after an update.
+Automatic update checks are enabled by default: Angel checks this repository's latest GitHub release at startup, every five minutes, and when its window is shown or focused, no more than once a minute in the latter case. You can turn automatic checks off. A new version is downloaded and installed only after you click the update button.
 
-## How it works
+Before replacing itself, Angel verifies the downloaded exe against the expected SHA-256 hash and an Ed25519 signature using the public key built into Angel. This is Angel's own update-signing mechanism, not Authenticode. Changes are listed on the [releases page](https://github.com/nokttsu/angel-releases/releases) and in Angel after an update.
 
-Angel only reads the traffic the game server sends to your PC, as a packet capture does. It never reads or changes the game's memory, injects nothing and sends nothing to the game. Profiles come from the official AION 2 site; nothing about you is sent anywhere else.
+## How it works and what accesses the network
 
-<p align="center"><img src="media/pvp.webp" alt="PvP: one card per opponent with your encounters, key moments and the damage both ways" width="100%" /></p>
+Angel passively captures network packets and parses AION 2 traffic on your PC. It does not read or write the game's memory, inject code, or send packets to the game.
+
+Some features make external HTTPS requests:
+
+- **GitHub:** update checks and downloads from this repository. If local name tables are unavailable, Angel also downloads skill and NPC names from a pinned revision of `taengu/A2Tools-DPS-Meter`; bundled copies are used as a fallback.
+- **Official AION 2 Global / PlayNC website:** public character profiles. Searching for or opening a profile can send the character's name and server.
+- **shugo.gg:** third-party rankings. These requests can also include your character's name and server.
+
+Combat history, packet captures and diagnostic reports are stored locally. Angel does not upload packet captures or diagnostic reports itself. Profile and ranking features need internet access, and the external services can change or become unavailable independently of Angel.
+
+A game update can also change the network format and break damage parsing or other packet-based features until Angel is updated.
+
+<p align="center"><img src="media/pvp.webp" alt="PvP: one card per opponent with saved encounters, key moments and damage in both directions" width="100%" /></p>
 
 ---
 
 ## Русский
 
-Angel показывает урон вашей группы в AION 2 прямо во время боя: в своём окне и в маленьком оверлее поверх игры, который не забирает у неё фокус. Один файл, без установки, Windows 10 и 11.
+Angel читает сетевой трафик AION 2 и показывает информацию о бое прямо во время игры: в собственном окне и в оверлее поверх игры. Также в нём есть тесты DPS, история PvP, профили персонажей, таймеры событий, инструменты для петов и кубов и учёт прогресса в Бездне. Один переносимый файл без установщика Angel для Windows 10 и 11.
 
 ### Что умеет
 
-- **Метр.** Урон, DPS, лечение и доля каждого игрока, по секундам и по умениям. Бои с боссами сохраняются, с лучшим временем на каждом боссе подземелья.
-- **Оверлей.** Поверх игры и не мешает: полоски группы в бою с отметкой вашего рекорда, души пета во время фарма, противник и шанс на победу в PvP.
-- **Тесты DPS.** Бейте тренировочную куклу — бой сохранится как тест; задайте длину (1–5 мин), и он закончится секунда в секунду, а рядом будет ваш рекорд на этой кукле и ваш DPS на 30 с, 1, 2… 5 мин под полосками.
-- **PvP.** Каждый бой, который закончился смертью, сохраняется: как он шёл, размен за разменом, и ключевые моменты.
-- **События, петы и кубы.** Таймеры событий, коллекция петов с местами, где падают души, и радар скрытых кубов.
-- **Профили.** Снаряжение, умения и боевая сила игрока с официального сайта — в один клик.
-- **16 языков**, включая русский.
-- **Что-то не так?** Сохраните последние 2 минуты пакетов сразу после или соберите отчёт (журнал, настройки и эти 2 минуты в одном файле), чтобы отправить. Если обновление игры сломает чтение урона, Angel скажет об этом.
+- **Метр.** Урон, DPS, лечение, HPS, критические удары и доля в общем уроне для игроков, которых Angel смог определить по перехваченному трафику. Есть посекундные графики и раскладка по умениям. Можно сохранять обычные бои и бои с боссами подземелий. Фильтр **«Только боссы»** оставляет в сохраняемой истории только боссов и тесты DPS.
+- **Рекорды подземелий.** Для боссов подземелий Angel может показывать время прохождения и, если есть предыдущие данные, сравнение с вашим лучшим временем.
+- **Оверлей.** Прозрачное окно поверх игры, которое не забирает у неё оконный фокус даже при клике. Можно показывать всю группу или только свою строку, PvP-противника, фарм петов и уведомления.
+- **Тесты DPS.** Бои с тренировочной куклой сохраняются как тесты. Для тестов на время доступны длительности **30, 60 и 120 секунд**. Результат сравнивает ваш DPS с лучшим DPS на том же противнике и показывает отметки DPS с интервалом 30 секунд.
+- **PvP.** Сохраняются встречи, закончившиеся смертью: исход «убийство», «ассист» или «смерть», история по противникам, урон обеих сторон по секундам и умениям и ключевые моменты. **Оценка по экипировке** сравнивает боевую мощь двух профилей снаряжения; это не рассчитанная вероятность победы.
+- **Профили и рейтинги.** Публичные данные о снаряжении, умениях, боевой мощи и другие сведения загружаются с официального сайта AION 2 Global / PlayNC. Рейтинги отдельно загружаются со стороннего сервиса **shugo.gg**.
+- **События и боссы.** Расписание событий и мировых боссов, таймеры возрождения полевых боссов и необязательные уведомления только для выбранных событий. Уведомления появляются в открытом оверлее.
+- **Петы и кубы.** Коллекция петов считывается при входе в мир; для душ показываются монстры и карты, где их можно получить, а также доступны необязательные уведомления. Радар скрытых кубов показывает расстояние, направление и перепад высоты и может открываться автоматически.
+- **Бездна.** Прогресс за текущую сессию, история и цели для очков Бездны, рейтинговых очков и связанной кины.
+- **16 языков.** Английский, русский, немецкий, французский, испанский, итальянский, португальский, польский, нидерландский, чешский, шведский, турецкий, корейский, японский, упрощённый и традиционный китайский.
+- **Диагностика.** При проблеме можно сохранить последние две минуты перехваченных игровых пакетов или создать локальный ZIP-отчёт. В него могут входить журнал, настройки, сохранённые бои и PvP-встречи, другие локальные данные, пакеты и сведения о сборке и окне. Angel открывает отчёт в Проводнике, но никуда его не отправляет: вы сами решаете, делиться им и с кем.
 
 ### Установка
 
 1. Скачайте [**Angel.exe**](https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe) из последнего релиза.
-2. Запустите. Windows попросит права администратора: Angel читает сетевой трафик игры.
-3. Если Npcap не установлен, Angel предложит его поставить (установщик встроен). Запускайте Angel до входа в игру.
+2. Запустите его. Релизная сборка запрашивает у Windows права администратора, чтобы захват пакетов мог работать через raw sockets, даже если Npcap недоступен.
+3. Если Npcap не установлен, Angel предложит встроенный установщик Npcap. Npcap рекомендуется: raw sockets — это резервный вариант, которому нужны права администратора и который не видит loopback- и IPv6-трафик. Запускайте Angel до входа в игру.
 
-Если Windows SmartScreen остановит запуск, нажмите **Подробнее → Выполнить в любом случае**: exe не подписан сертификатом.
+Если Windows SmartScreen остановит запуск и вы доверяете этому релизу, нажмите **«Подробнее» → «Выполнить в любом случае»**. У exe нет сертификата подписи кода Authenticode; отдельная подпись обновлений, описанная ниже, не убирает предупреждения SmartScreen.
 
 ### Обновления
 
-Angel проверяет последний релиз на этой странице при запуске, каждые 5 минут и когда вы переключаетесь на него, а новую версию ставит, только когда вы скажете (Настройки → Обновления). Каждый exe здесь подписан: перед заменой Angel сверяет SHA-256 и подпись Ed25519 со встроенным ключом и отказывается от всего остального. Что изменилось — на [странице релизов](https://github.com/nokttsu/angel-releases/releases) и в самом Angel после обновления.
+Автоматическая проверка обновлений включена по умолчанию: Angel проверяет последний релиз этого репозитория на GitHub при запуске, каждые пять минут, а также при показе или получении фокуса окном — в последнем случае не чаще раза в минуту. Автоматическую проверку можно отключить. Новая версия скачивается и устанавливается только после нажатия кнопки обновления.
 
-### Как это работает
+Перед заменой себя Angel проверяет SHA-256 скачанного exe и подпись Ed25519 с помощью встроенного открытого ключа. Это собственный механизм подписи обновлений Angel, а не Authenticode. Изменения перечислены на [странице релизов](https://github.com/nokttsu/angel-releases/releases) и в самом Angel после обновления.
 
-Angel только читает трафик, который сервер игры присылает на ваш компьютер, как это делает захват пакетов. Он не читает и не меняет память игры, ничего не внедряет и ничего не отправляет в игру. Профили берутся с официального сайта AION 2; о вас никуда ничего не отправляется.
+### Как это работает и что обращается к сети
+
+Angel пассивно перехватывает сетевые пакеты и разбирает трафик AION 2 на вашем компьютере. Он не читает и не изменяет память игры, не внедряет код и не отправляет пакеты в игру.
+
+Для некоторых функций выполняются внешние HTTPS-запросы:
+
+- **GitHub:** проверка и загрузка обновлений из этого репозитория. Если локальные таблицы имён недоступны, Angel также скачивает названия умений и NPC из закреплённой ревизии `taengu/A2Tools-DPS-Meter`; встроенные копии используются как резервный вариант.
+- **Официальный сайт AION 2 Global / PlayNC:** публичные профили персонажей. При поиске или открытии профиля могут передаваться имя и сервер персонажа.
+- **shugo.gg:** сторонние рейтинги. Эти запросы также могут содержать имя и сервер вашего персонажа.
+
+История боёв, захваты пакетов и диагностические отчёты хранятся локально. Angel сам не загружает захваты пакетов и диагностические отчёты на внешние серверы. Для профилей и рейтингов нужен интернет; внешние сервисы могут измениться или стать недоступными независимо от Angel.
+
+Обновление игры также может изменить сетевой формат и нарушить разбор урона или другие функции, зависящие от пакетов, пока Angel не будет обновлён.
