@@ -22,7 +22,7 @@ Angel shows your party's damage in AION 2 as you fight: in its own window, and i
 - **PvP.** Each encounter that ends in a death is kept: how it went, exchange by exchange, and the key moments.
 - **Events, pets and cubes.** Timers for the events you follow, your pet collection with where each soul drops, and a radar for hidden cubes.
 - **Profiles.** A player's gear, skills and combat power from the official site, a click away.
-- **15 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese and Chinese.
+- **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese and Chinese.
 - **Something wrong?** Save the last 2 minutes of the game's packets right after, or make a report (log, settings and those 2 minutes in one file) to send. If a game update stops Angel reading damage, it says so.
 
 <p align="center"><img src="media/meter.webp" alt="The meter: a boss fight, every player's damage and DPS, the party's damage by the second" width="100%" /></p>
@@ -59,7 +59,7 @@ Angel показывает урон вашей группы в AION 2 прямо
 - **PvP.** Каждый бой, который закончился смертью, сохраняется: как он шёл, размен за разменом, и ключевые моменты.
 - **События, петы и кубы.** Таймеры событий, коллекция петов с местами, где падают души, и радар скрытых кубов.
 - **Профили.** Снаряжение, умения и боевая сила игрока с официального сайта — в один клик.
-- **15 языков**, включая русский.
+- **16 языков**, включая русский.
 - **Что-то не так?** Сохраните последние 2 минуты пакетов сразу после или соберите отчёт (журнал, настройки и эти 2 минуты в одном файле), чтобы отправить. Если обновление игры сломает чтение урона, Angel скажет об этом.
 
 ### Установка
