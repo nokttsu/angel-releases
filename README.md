@@ -2,8 +2,8 @@
   <img src="media/angel-logo.png" alt="" width="96" height="96" />
 </p>
 
-<h1 align="center">Angel</h1>
-<p align="center">A DPS meter and overlay for AION 2</p>
+<h1 align="center">Angel DPS Meter for AION 2</h1>
+<p align="center">Live damage and healing meters, PvP history, and a combat overlay for Windows</p>
 
 <p align="center">
   <a href="https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe"><img src="https://img.shields.io/github/v/release/nokttsu/angel-releases?label=Download&amp;style=for-the-badge&amp;color=8b5cf6&amp;logo=windows&amp;logoColor=white" alt="Download Angel" /></a>
@@ -13,7 +13,9 @@
 
 <p align="center"><b>English</b> · <a href="#русский">Русский</a></p>
 
-Angel reads AION 2 network traffic to show combat information while you play: in its own window and in an overlay above the game. It also includes DPS tests, PvP history, character profiles, event timers, pet and cube tools, and Abyss tracking. One portable file, no Angel installer, for Windows 10 and 11.
+Angel DPS Meter tracks party damage, healing, and damage per second (DPS) in AION 2. Use the desktop app to review boss fights and skill breakdowns, or keep the overlay open while you play. Angel also includes training-dummy tests, character profiles, event timers, pet and cube tools, and Abyss tracking.
+
+[Download Angel DPS Meter from GitHub Releases](https://github.com/nokttsu/angel-releases/releases/latest) for Windows 10 or 11. Angel comes as a single portable executable.
 
 <p align="center"><img src="media/overlay.webp" alt="The overlay above the game: a boss fight, only your row, and a PvP opponent" width="100%" /></p>
 
@@ -23,7 +25,7 @@ Angel reads AION 2 network traffic to show combat information while you play: in
 - **Dungeon records.** For dungeon bosses, Angel can show the run time and, when earlier data is available, a comparison with your best clear time.
 - **Overlay.** A transparent, always-on-top window that does not take window focus from the game, even when clicked. It can show the whole party or only your row, your PvP opponent, pet farming and notifications.
 - **DPS tests.** Training-dummy fights are kept as tests. Timed tests last **30, 60 or 120 seconds**. Results compare your DPS with your best DPS against the same enemy and show DPS marks at 30-second intervals.
-- **PvP.** Encounters that end in a death are saved with a kill, assist or death outcome, opponent history, both sides' damage by second and by skill, and key moments. The **gear-based chance** compares the combat power of two equipment profiles; it is not a calculated probability of winning.
+- **PvP.** Encounters that end in a death are saved with a kill, assist or death outcome, opponent history, both sides' damage by second and by skill, and key moments. Angel compares the players' combat power and saves the values for the encounter when both profiles are available.
 - **Profiles and rankings.** View public gear, skills, combat power and other profile data from the official AION 2 Global / PlayNC website. Rankings are loaded separately from the third-party **shugo.gg** service.
 - **Events and bosses.** Schedules for events and world bosses, field-boss respawn timers, and optional notifications for the events you select. Notifications appear in the overlay while it is open.
 - **Pets and cubes.** Your pet collection is read when you enter the world, with the monsters and maps where souls can be obtained and optional notifications. The hidden-cube radar shows distance, direction and height difference, and can open automatically.
@@ -54,7 +56,7 @@ Angel passively captures network packets and parses AION 2 traffic on your PC. I
 Some features make external HTTPS requests:
 
 - **GitHub:** update checks and downloads from this repository. If local name tables are unavailable, Angel also downloads skill and NPC names from a pinned revision of `taengu/A2Tools-DPS-Meter`; bundled copies are used as a fallback.
-- **Official AION 2 Global / PlayNC website:** public character profiles. Searching for or opening a profile can send the character's name and server.
+- **Official AION 2 Global / PlayNC website:** public character profiles. Profile lookup and automatic PvP combat power comparisons can send character names and server information.
 - **shugo.gg:** third-party rankings. These requests can also include your character's name and server.
 
 Combat history, packet captures and diagnostic reports are stored locally. Angel does not upload packet captures or diagnostic reports itself. Profile and ranking features need internet access, and the external services can change or become unavailable independently of Angel.
@@ -67,7 +69,9 @@ A game update can also change the network format and break damage parsing or oth
 
 ## Русский
 
-Angel читает сетевой трафик AION 2 и показывает информацию о бое прямо во время игры: в собственном окне и в оверлее поверх игры. Также в нём есть тесты DPS, история PvP, профили персонажей, таймеры событий, инструменты для петов и кубов и учёт прогресса в Бездне. Один переносимый файл без установщика Angel для Windows 10 и 11.
+Angel — DPS-метр и оверлей для AION 2. В бою он показывает урон и лечение группы, после боя — график и разбивку по скиллам. В приложении также есть тесты на манекене, история PvP, профили персонажей, таймеры событий, инструменты для питомцев и кубов и учёт фарма в Бездне.
+
+[Скачать Angel DPS Meter на GitHub](https://github.com/nokttsu/angel-releases/releases/latest) для Windows 10 или 11. Angel запускается из одного файла.
 
 ### Что умеет
 
@@ -75,7 +79,7 @@ Angel читает сетевой трафик AION 2 и показывает и
 - **Рекорды подземелий.** Для боссов подземелий Angel может показывать время прохождения и, если есть предыдущие данные, сравнение с вашим лучшим временем.
 - **Оверлей.** Прозрачное окно поверх игры, которое не забирает у неё оконный фокус даже при клике. Можно показывать всю группу или только свою строку, PvP-противника, фарм петов и уведомления.
 - **Тесты DPS.** Бои с тренировочной куклой сохраняются как тесты. Для тестов на время доступны длительности **30, 60 и 120 секунд**. Результат сравнивает ваш DPS с лучшим DPS на том же противнике и показывает отметки DPS с интервалом 30 секунд.
-- **PvP.** Сохраняются встречи, закончившиеся смертью: исход «убийство», «ассист» или «смерть», история по противникам, урон обеих сторон по секундам и умениям и ключевые моменты. **Оценка по экипировке** сравнивает боевую мощь двух профилей снаряжения; это не рассчитанная вероятность победы.
+- **PvP.** В историю попадают встречи с убийством, помощью или смертью. В карточке боя видны ключевые моменты и сравнение боевой мощи. Если доступны оба профиля, Angel сохраняет значения вместе с боем.
 - **Профили и рейтинги.** Публичные данные о снаряжении, умениях, боевой мощи и другие сведения загружаются с официального сайта AION 2 Global / PlayNC. Рейтинги отдельно загружаются со стороннего сервиса **shugo.gg**.
 - **События и боссы.** Расписание событий и мировых боссов, таймеры возрождения полевых боссов и необязательные уведомления только для выбранных событий. Уведомления появляются в открытом оверлее.
 - **Петы и кубы.** Коллекция петов считывается при входе в мир; для душ показываются монстры и карты, где их можно получить, а также доступны необязательные уведомления. Радар скрытых кубов показывает расстояние, направление и перепад высоты и может открываться автоматически.
@@ -104,7 +108,7 @@ Angel пассивно перехватывает сетевые пакеты и
 Для некоторых функций выполняются внешние HTTPS-запросы:
 
 - **GitHub:** проверка и загрузка обновлений из этого репозитория. Если локальные таблицы имён недоступны, Angel также скачивает названия умений и NPC из закреплённой ревизии `taengu/A2Tools-DPS-Meter`; встроенные копии используются как резервный вариант.
-- **Официальный сайт AION 2 Global / PlayNC:** публичные профили персонажей. При поиске или открытии профиля могут передаваться имя и сервер персонажа.
+- **Официальный сайт AION 2 Global / PlayNC:** публичные профили персонажей. При поиске профиля и автоматическом сравнении БМ в PvP могут передаваться имена персонажей и сведения об их серверах.
 - **shugo.gg:** сторонние рейтинги. Эти запросы также могут содержать имя и сервер вашего персонажа.
 
 История боёв, захваты пакетов и диагностические отчёты хранятся локально. Angel сам не загружает захваты пакетов и диагностические отчёты на внешние серверы. Для профилей и рейтингов нужен интернет; внешние сервисы могут измениться или стать недоступными независимо от Angel.
