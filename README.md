@@ -8,7 +8,6 @@
 <p align="center">
   <a href="https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe"><img src="https://img.shields.io/github/v/release/nokttsu/angel-releases?label=Download&amp;style=for-the-badge&amp;color=8b5cf6&amp;logo=windows&amp;logoColor=white" alt="Download Angel" /></a>
   <a href="https://github.com/nokttsu/angel-releases/releases"><img src="https://img.shields.io/github/downloads/nokttsu/angel-releases/total?label=Downloads&amp;style=for-the-badge&amp;color=27272a" alt="Downloads" /></a>
-  <a href="https://nokttsu.github.io/angel/"><img src="https://img.shields.io/badge/Website-nokttsu.github.io%2Fangel-27272a?style=for-the-badge" alt="Website" /></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="#русский">Русский</a></p>
