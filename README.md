@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/angel-logo.webp" alt="" width="96" height="96" />
+  <img src="media/angel-logo-2026-12-07.webp" alt="" width="96" height="96" />
 </p>
 
 <h1 align="center">Angel DPS Meter for AION 2</h1>
@@ -16,7 +16,7 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 
 [Download Angel DPS Meter from GitHub Releases](https://github.com/nokttsu/angel-releases/releases/latest) for Windows 10 or 11. Angel comes as a single portable executable.
 
-<p align="center"><img src="media/overlay.webp" alt="Current Angel overlay: party DPS, personal DPS, PvP, Odyle Energy and latency" width="100%" /></p>
+<p align="center"><img src="media/overlay-2026-12-07.webp" alt="Current Angel overlay: party DPS, personal DPS, PvP, Odyle Energy and latency" width="100%" /></p>
 
 *Screenshots below show the actual current interface with sample data.*
 
@@ -37,29 +37,29 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 - **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese, and Simplified and Traditional Chinese.
 - **Diagnostics.** Save the last two minutes of captured game packets when something goes wrong, or create a local ZIP report. The report can include the log, settings, saved fights and PvP encounters, other local data, packets, and build and window information. Angel opens it in Explorer but does not send it anywhere; you decide whether and where to share it.
 
-<p align="center"><img src="media/meter.webp" alt="The meter: a boss fight, detected players' damage and DPS, and the party's damage by the second" width="100%" /></p>
+<p align="center"><img src="media/meter-2026-12-07.webp" alt="The meter: a boss fight, detected players' damage and DPS, and the party's damage by the second" width="100%" /></p>
 
 ## Explore Angel
 
 **Skills — cooldowns and buffs**
 
-<img src="media/timers.webp" alt="Skills configuration and live overlay preview" width="100%" />
+<img src="media/timers-2026-12-07.webp" alt="Skills configuration and live overlay preview" width="100%" />
 
 **Events — reminders and boss timers**
 
-<img src="media/events.webp" alt="Events timeline and notification settings" width="100%" />
+<img src="media/events-2026-12-07.webp" alt="Events timeline and notification settings" width="100%" />
 
 **Pets — collection and monster spawn maps**
 
-<img src="media/pets.webp" alt="Pet collection and spawn locations" width="100%" />
+<img src="media/pets-2026-12-07.webp" alt="Pet collection and spawn locations" width="100%" />
 
 **Abyss — farming targets and sessions**
 
-<img src="media/abyss.webp" alt="Abyss points, rank points and bound kina tracking" width="100%" />
+<img src="media/abyss-2026-12-07.webp" alt="Abyss points, rank points and bound kina tracking" width="100%" />
 
 **Hidden cube radar**
 
-<img src="media/radar.webp" alt="Hidden cube radar with nearby locations" width="270" />
+<img src="media/radar-2026-12-07.webp" alt="Hidden cube radar with nearby locations" width="270" />
 
 ## Install
 
@@ -91,7 +91,7 @@ Combat history, settings, packet captures and diagnostic reports are stored loca
 
 A game update can also change the network format and break damage parsing or other packet-based features until Angel is updated.
 
-<p align="center"><img src="media/pvp.webp" alt="PvP: one card per opponent with saved encounters, key moments and damage in both directions" width="100%" /></p>
+<p align="center"><img src="media/pvp-2026-12-07.webp" alt="PvP: one card per opponent with saved encounters, key moments and damage in both directions" width="100%" /></p>
 
 ---
 
