@@ -16,7 +16,7 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 
 [Download Angel DPS Meter from GitHub Releases](https://github.com/nokttsu/angel-releases/releases/latest) for Windows 10 or 11. Angel comes as a single portable executable.
 
-<p align="center"><img src="media/overlay-2026-12-07.webp" alt="Current Angel overlay: party DPS, personal DPS, PvP, Odyle Energy and latency" width="100%" /></p>
+<p align="center"><img src="media/overlay-2026-12-07-v2.webp" alt="All Angel overlay states: character detection, idle, party DPS, personal DPS, DPS test, pet farming, Abyss, PvP, Skills and cube radar" width="100%" /></p>
 
 *Screenshots below show the actual current interface with sample data.*
 
@@ -37,7 +37,7 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 - **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese, and Simplified and Traditional Chinese.
 - **Diagnostics.** Save the last two minutes of captured game packets when something goes wrong, or create a local ZIP report. The report can include the log, settings, saved fights and PvP encounters, other local data, packets, and build and window information. Angel opens it in Explorer but does not send it anywhere; you decide whether and where to share it.
 
-<p align="center"><img src="media/meter-2026-12-07.webp" alt="The meter: a boss fight, detected players' damage and DPS, and the party's damage by the second" width="100%" /></p>
+<p align="center"><img src="media/meter-2026-12-07-v2.webp" alt="Meter: eight saved encounters, party metrics and a per-second damage chart" width="100%" /></p>
 
 ## Explore Angel
 
