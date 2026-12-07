@@ -16,9 +16,9 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 
 [Download Angel DPS Meter from GitHub Releases](https://github.com/nokttsu/angel-releases/releases/latest) for Windows 10 or 11. Angel comes as a single portable executable.
 
-<p align="center"><img src="media/overlay-2026-12-07-v2.webp" alt="All Angel overlay states: character detection, idle, party DPS, personal DPS, DPS test, pet farming, Abyss, PvP, Skills and cube radar" width="100%" /></p>
+<p align="center"><img src="media/overlay-2026-12-07-v3.webp" alt="All Angel overlay states: character detection, idle, party DPS, personal DPS, DPS test, pet farming, Abyss, PvP, Skills and cube radar" width="100%" /></p>
 
-*Screenshots below show the actual current interface with sample data.*
+*Screenshots show the actual current interface. Profile equipment, character portraits and rankings use publicly available game information; combat encounters and the expanded item-detail tooltip use illustrative sample values.*
 
 ## What it does
 
@@ -61,6 +61,32 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 
 <img src="media/radar-2026-12-07.webp" alt="Hidden cube radar with nearby locations" width="270" />
 
+### Character profiles
+
+Inspect public character profiles and rankings, individual items, stats, skills and Daevanion progression.
+
+<img src="media/profile-2026-12-07-v3.webp" alt="Real character profile with equipment, combat power, stats and public rankings" width="100%" />
+
+**Equipment preview** — hover an item to inspect its details. The expanded tooltip below uses illustrative item-detail values.
+
+<img src="media/gear-2026-12-07-v3.webp" alt="Public character equipment with the item hover preview expanded" width="100%" />
+
+**Stats and skills**
+
+<img src="media/stats-2026-12-07-v3.webp" alt="Character base and divine stats" width="100%" />
+
+<img src="media/skills-2026-12-07-v3.webp" alt="Character active skills and stigmas" width="100%" />
+
+**Daevanion**
+
+<img src="media/daevanion-2026-12-07-v3.webp" alt="Daevanion board progression" width="100%" />
+
+### Appearance
+
+Choose from six themes and sixteen languages. Every overlay follows your selected theme.
+
+<img src="media/themes-2026-12-07-v3.webp" alt="Angel Appearance settings with all six themes and corresponding overlay previews" width="100%" />
+
 ## Install
 
 1. Download [**Angel.exe**](https://github.com/nokttsu/angel-releases/releases/latest/download/Angel.exe) from the latest release.
@@ -91,7 +117,7 @@ Combat history, settings, packet captures and diagnostic reports are stored loca
 
 A game update can also change the network format and break damage parsing or other packet-based features until Angel is updated.
 
-<p align="center"><img src="media/pvp-2026-12-07.webp" alt="PvP: one card per opponent with saved encounters, key moments and damage in both directions" width="100%" /></p>
+<p align="center"><img src="media/pvp-2026-12-07-v3.webp" alt="PvP: one card per opponent with saved encounters, key moments and damage in both directions" width="100%" /></p>
 
 ---
 
