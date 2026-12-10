@@ -22,18 +22,19 @@ Angel is a free, portable desktop companion for AION 2. It tracks party damage, 
 
 ## What it does
 
-- **Meter.** Damage, DPS, healing, HPS, critical hits and party share for players identified in the captured traffic, with second-by-second graphs and skill breakdowns. Ordinary fights and dungeon bosses can be saved. The **Only bosses** filter limits saved history to bosses and DPS tests.
+- **Meter.** Damage, DPS, healing, HPS, critical hits and party share for players identified in the captured traffic, with second-by-second graphs and skill breakdowns. Save ordinary fights or keep just bosses and training-dummy tests with **Only bosses**. That filter also hides older entries that were incorrectly marked as bosses. Boss attempts stay together through brief interruptions or the death of a secondary target.
 - **Dungeon records.** For dungeon bosses, Angel can show the run time and, when earlier data is available, a comparison with your best clear time.
 - **Overlay.** A transparent, always-on-top window that does not take window focus from the game, even when clicked. It can show the whole party or only your row, your PvP opponent, pet farming and notifications.
-- **Skills (Beta).** A separate click-through overlay for confirmed cooldowns, buffs, passive procs and debuffs on your character. Choose and reorder skills by class, set position, icon size, opacity and accent color. The DPS button controls both overlays, which hide when the game loses focus.
+- **Skills (Beta).** A separate click-through overlay for cooldowns, buffs, passive procs and debuffs. Cooldown numbers appear when the remaining time can be confirmed. If Angel sees a skill cast without an exact cooldown, the icon appears briefly. Choose and reorder skills by class and adjust the overlay’s position, icon size and accent color. The meter shortcut controls both overlays, and they hide when AION 2 loses focus.
 - **Odyle Energy and ping.** The overlay shows your observed energy and estimates latency from TCP acknowledgements, without sending probe packets to the game.
 - **DPS tests.** Training-dummy fights are kept as tests. Timed tests last **30, 60 or 120 seconds**. Results compare your DPS with your best DPS against the same enemy and show DPS marks at 30-second intervals.
-- **PvP.** Encounters that end in a death are saved with a kill, assist or death outcome, opponent history, both sides' damage by second and by skill, and key moments. Angel compares the players' combat power and saves the values for the encounter when both profiles are available.
+- **PvP.** Saved encounters show kills, assists and deaths, with opponent history, damage from both sides and key moments. Angel allows time for confirmation when a death signal arrives before combat has finished. Angel compares the players' combat power and saves the values for the encounter when both profiles are available.
 - **Profiles and rankings.** View public gear, skills, combat power and other profile data from the official AION 2 Global / PlayNC website. Rankings are loaded separately from the third-party **shugo.gg** service.
 - **Events and bosses.** Schedules for events and world bosses, field-boss respawn timers, and optional notifications for the events you select. Notifications appear in the overlay while it is open.
 - **Pets and cubes.** Your pet collection is read when you enter the world, with the monsters and maps where souls can be obtained and optional notifications. The hidden-cube radar shows distance, direction and height difference, and can open automatically.
 - **Abyss.** Current-session progress, history and targets for Abyss points, rank points and bound kina.
-- **Customization.** Six dark themes, adjustable overlay opacity and size, configurable keyboard and mouse shortcuts, boss-only and personal views.
+- **Hotkeys.** Press **Ctrl+Z** to toggle the meter and Skills overlays, or **Ctrl+V** for the cube radar. Keyboard shortcuts work without running Angel as administrator and are active while AION 2 has focus. Change the bindings in Settings.
+- **Customization.** Six dark themes, adjustable meter opacity and size, keyboard and mouse bindings, boss-only and personal views.
 - **16 languages.** English, Russian, German, French, Spanish, Italian, Portuguese, Polish, Dutch, Czech, Swedish, Turkish, Korean, Japanese, and Simplified and Traditional Chinese.
 - **Diagnostics.** Save the last two minutes of captured game packets when something goes wrong, or create a local ZIP report. The report can include the log, settings, saved fights and PvP encounters, other local data, packets, and build and window information. Angel opens it in Explorer but does not send it anywhere; you decide whether and where to share it.
 
@@ -103,7 +104,7 @@ Before replacing itself, Angel verifies the downloaded exe against the expected 
 
 ## Security & privacy
 
-Angel passively observes TCP traffic with Npcap and parses the identified AION 2 connection locally. It does not read or write game memory, inject code, modify game files, automate gameplay or transmit packets to the game. Hotkeys observe key state to control Angel's own windows. No game password is required. The capture filter initially observes TCP traffic to identify the relevant connection.
+Angel passively observes TCP traffic with Npcap and parses the identified AION 2 connection locally. It does not read or write game memory, inject code, modify game files, automate gameplay or transmit packets to the game. Angel registers its keyboard shortcuts with Windows while AION 2 has focus. Mouse bindings use Windows Raw Input. No game password is required. The capture filter initially observes TCP traffic to identify the relevant connection.
 
 The [source code](https://github.com/nokttsu/angel-app) is available for inspection, including [capture](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/capture.rs), [stream identification](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/pipeline.rs) and [update signature verification](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/updater.rs). Passive capture does not establish publisher approval or guarantee immunity from anti-cheat enforcement. Angel is an unofficial companion; use it only if you are comfortable with that.
 
@@ -129,18 +130,19 @@ Angel — бесплатный DPS-метр и помощник для AION 2. �
 
 ### Что умеет
 
-- **Метр.** Урон, DPS, лечение, HPS, критические удары и доля в общем уроне для игроков, которых Angel смог определить по перехваченному трафику. Есть посекундные графики и раскладка по умениям. Можно сохранять обычные бои и бои с боссами подземелий. Фильтр **«Только боссы»** оставляет в сохраняемой истории только боссов и тесты DPS.
+- **Метр.** Урон, DPS, лечение, HPS, критические удары и доля в общем уроне для игроков, которых Angel смог определить по перехваченному трафику. Есть посекундные графики и раскладка по умениям. Можно сохранять обычные бои или оставить только боссов и тесты DPS с фильтром **«Только боссы»**. Он также скрывает старые записи, которые были ошибочно помечены как бои с боссами. Короткий перерыв или смерть вторичной цели больше не обрывают бой с боссом сразу.
 - **Рекорды подземелий.** Для боссов подземелий Angel может показывать время прохождения и, если есть предыдущие данные, сравнение с вашим лучшим временем.
 - **Оверлей.** Прозрачное окно поверх игры, которое не забирает у неё оконный фокус даже при клике. Можно показывать всю группу или только свою строку, PvP-противника, фарм петов и уведомления.
-- **Skills (бета).** Отдельный оверлей кулдаунов, баффов, пассивных эффектов и дебаффов на персонаже. Можно выбрать и менять порядок навыков по классам, настроить положение, размер иконок, прозрачность и цвет. Оверлей пропускает клики в игру; оба оверлея скрываются при потере фокуса игры.
+- **Skills (бета).** Оверлей кулдаунов, баффов, проков пассивок и дебаффов на персонаже. Цифры появляются, когда оставшееся время можно подтвердить. Если Angel распознал каст, а точный кулдаун неизвестен, иконка появляется на короткое время. Можно выбрать и упорядочить скиллы по классам, настроить положение, размер и цвет акцента. Оверлей пропускает клики в игру и скрывается вместе с DPS-метром, когда AION 2 теряет фокус.
 - **Odyle Energy и пинг.** В статусной строке отображаются энергия и задержка до игрового сервера по TCP-подтверждениям, без отправки тестовых пакетов в игру.
 - **Тесты DPS.** Бои с тренировочной куклой сохраняются как тесты. Для тестов на время доступны длительности **30, 60 и 120 секунд**. Результат сравнивает ваш DPS с лучшим DPS на том же противнике и показывает отметки DPS с интервалом 30 секунд.
-- **PvP.** В историю попадают встречи с убийством, помощью или смертью. В карточке боя видны ключевые моменты и сравнение боевой мощи. Если доступны оба профиля, Angel сохраняет значения вместе с боем.
+- **PvP.** В истории видны убийства, помощь и смерти. В карточке боя есть ключевые моменты и сравнение БМ. Если сигнал о смерти приходит посреди боя, Angel ждёт подтверждения исхода. Если доступны оба профиля, Angel сохраняет значения вместе с боем.
 - **Профили и рейтинги.** Публичные данные о снаряжении, умениях, боевой мощи и другие сведения загружаются с официального сайта AION 2 Global / PlayNC. Рейтинги отдельно загружаются со стороннего сервиса **shugo.gg**.
 - **События и боссы.** Расписание событий и мировых боссов, таймеры возрождения полевых боссов и необязательные уведомления только для выбранных событий. Уведомления появляются в открытом оверлее.
 - **Петы и кубы.** Коллекция петов считывается при входе в мир; для душ показываются монстры и карты, где их можно получить, а также доступны необязательные уведомления. Радар скрытых кубов показывает расстояние, направление и перепад высоты и может открываться автоматически.
 - **Бездна.** Прогресс за текущую сессию, история и цели для очков Бездны, рейтинговых очков и связанной кины.
-- **Настройки.** Шесть тёмных тем, размеры и прозрачность оверлеев, горячие клавиши и кнопки мыши, фильтр боссов и личный режим.
+- **Горячие клавиши.** **Ctrl+Z** включает и выключает оверлеи DPS и Skills, **Ctrl+V** управляет радаром кубов. Сочетания работают без прав администратора, пока AION 2 в фокусе. Их можно поменять в настройках.
+- **Настройки.** Шесть тёмных тем, размер и прозрачность DPS-метра, клавиатурные сочетания и кнопки мыши, фильтр боссов и личный режим.
 - **16 языков.** Английский, русский, немецкий, французский, испанский, итальянский, португальский, польский, нидерландский, чешский, шведский, турецкий, корейский, японский, упрощённый и традиционный китайский.
 - **Диагностика.** При проблеме можно сохранить последние две минуты перехваченных игровых пакетов или создать локальный ZIP-отчёт. В него могут входить журнал, настройки, сохранённые бои и PvP-встречи, другие локальные данные, пакеты и сведения о сборке и окне. Angel открывает отчёт в Проводнике, но никуда его не отправляет: вы сами решаете, делиться им и с кем.
 
@@ -160,7 +162,7 @@ Angel — бесплатный DPS-метр и помощник для AION 2. �
 
 ### Безопасность и приватность
 
-Angel пассивно наблюдает TCP-трафик через Npcap и разбирает обнаруженное соединение AION 2 локально. Он не читает и не изменяет память игры, не внедряет код, не меняет игровые файлы, не автоматизирует действия и не отправляет пакеты в игру. Горячие клавиши управляют окнами Angel, пароль от игры не нужен. Для определения игрового соединения фильтр первоначально наблюдает TCP-трафик.
+Angel пассивно наблюдает TCP-трафик через Npcap и разбирает обнаруженное соединение AION 2 локально. Он не читает и не изменяет память игры, не внедряет код, не меняет игровые файлы, не автоматизирует действия и не отправляет пакеты в игру. Пока AION 2 в фокусе, Angel регистрирует свои сочетания клавиш в Windows. Для кнопок мыши используется Windows Raw Input. Пароль от игры не нужен. Для определения игрового соединения фильтр первоначально наблюдает TCP-трафик.
 
 [Исходный код открыт для изучения](https://github.com/nokttsu/angel-app), в том числе [захват](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/capture.rs), [определение игрового потока](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/pipeline.rs) и [проверка подписи обновлений](https://github.com/nokttsu/angel-app/blob/main/src-tauri/src/updater.rs). Пассивный захват не означает официального одобрения разработчиком игры и не гарантирует отсутствия санкций античита. Angel — неофициальный помощник; используйте его только если вам комфортно.
 
